@@ -23,11 +23,11 @@ provider "aws" {
 module "vpc" {
   source = "../../modules/vpc"
 
-  name                 = "${var.project}-${var.environment}"
-  cidr_block           = "10.0.0.0/16"
-  public_subnet_cidrs  = ["10.0.0.0/24", "10.0.1.0/24"]
-  availability_zones   = var.availability_zones
-  tags                 = local.common_tags
+  name                = "${var.project}-${var.environment}"
+  cidr_block          = "10.0.0.0/16"
+  public_subnet_cidrs = ["10.0.0.0/24", "10.0.1.0/24"]
+  availability_zones  = var.availability_zones
+  tags                = local.common_tags
 }
 
 module "artifacts_bucket" {

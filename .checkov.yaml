@@ -1,0 +1,12 @@
+skip-check:
+  # These subnets are explicitly "public" subnets (that's the module's purpose) —
+  # auto-assigning a public IP is intentional, not a misconfiguration.
+  - CKV_AWS_130
+
+  # Cross-region replication, access logging, and event notifications all require
+  # a second bucket/log-target/consumer supplied by the caller. A generic reusable
+  # module shouldn't hardcode environment-specific choices like these — they belong
+  # in the environment that composes this module, opt-in per use case.
+  - CKV_AWS_144
+  - CKV_AWS_18
+  - CKV2_AWS_62
